@@ -26,7 +26,6 @@ jobs:
           path: |
             ~/.cache/go-build
             ~/go/pkg/mod
-            ~/go/bin
           key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
           restore-keys: |
             ${{ runner.os }}-go-
@@ -37,7 +36,7 @@ jobs:
           go mod download
 
       - name: 📦 Install dev tools
-        run: make install
+        uses: jdx/mise-action@v5
 
       - name: 🧹 Run all checks and build
         run: make all

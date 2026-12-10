@@ -1,0 +1,10 @@
+# Development tools pinned for local development and CI.
+# Go itself is managed by go.mod (go / toolchain directives), not by mise.
+
+[tools]
+"aqua:golangci/golangci-lint" = "2.16.0"
+"aqua:securego/gosec" = "2.30.0"
+"aqua:segmentio/golines" = "0.13.0"
+# Keep in sync with go.uber.org/mock in go.mod
+"go:go.uber.org/mock/mockgen" = "0.6.0"
+"go:golang.org/x/tools/cmd/goimports" = "0.54.0"

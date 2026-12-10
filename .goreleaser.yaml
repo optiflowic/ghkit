@@ -61,6 +61,8 @@ snapshot:
 changelog:
   use: github
   sort: asc
+  # Show the GitHub username (or name) instead of the commit author's email
+  format: "{{ .Message }} ({{ with .AuthorUsername }}@{{ . }}{{ else }}{{ .AuthorName }}{{ end }})"
   filters:
     exclude:
       - "^docs(\\(.+\\))?:"

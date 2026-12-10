@@ -1,15 +1,12 @@
-.PHONY: all build run fmt vet lint clean
+.PHONY: install all build run fmt vet lint test generate clean
 
 BUILD_DIR = build
 BINARY_NAME = $(BUILD_DIR)/ghkit
 VERSION ?= $(shell git describe --tags --always --dirty)
 
+# Dev tool versions are pinned in mise.toml
 install:
-	go install go.uber.org/mock/mockgen@latest
-	go install golang.org/x/tools/cmd/goimports@latest
-	go install github.com/securego/gosec/v2/cmd/gosec@latest
-	go install github.com/segmentio/golines@latest
-	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
+	mise install
 
 all: generate fmt vet lint test build
 

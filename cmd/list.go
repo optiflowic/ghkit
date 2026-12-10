@@ -60,9 +60,9 @@ func init() {
 
 func formatSection(title string, items []string) string {
 	var b strings.Builder
-	b.WriteString(fmt.Sprintf("%s\n", title))
+	fmt.Fprintf(&b, "%s\n", title)
 	for _, item := range items {
-		b.WriteString(fmt.Sprintf("  - %s\n", item))
+		fmt.Fprintf(&b, "  - %s\n", item)
 	}
 	return b.String()
 }
